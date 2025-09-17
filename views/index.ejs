@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="palavra" oninput="enviar()">
+    <button onclick="enviar()">Enviar</button>
+    <hr>
+    <p id="result"></p>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
+<script>
+    const socket = io("http://localhost:3000");
+
+    socket.on("disconnect", () => {
+        console.log("Desconectado")
+    })
+
+    socket.emit("boasvindas", {name: "Lucas Emanoel"});
+
+    socket.on("result", (data) => {
+        console.log(data);
+
+        const p = document.getElementById("result");
+        p.innerHTML = data;
+    })
+
+    function enviar(){
+        const input = document.getElementById("palavra");
+        socket.emit("palavra", input.value)
+    }
+</script>
+</html>
